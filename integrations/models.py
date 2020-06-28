@@ -1,6 +1,4 @@
 from django.db import models
-from datetime import datetime
-
 
 # Create your models here.
 
@@ -10,7 +8,9 @@ class ChitFund(models.Model):
     start_date = models.DateTimeField()
     end_date = models.DateTimeField()
     amount = models.IntegerField(default=0)
+    installmentPeriod = models.IntegerField(default=0)
     noOfInstallments = models.IntegerField(default=0)
+    completed_installments = models.IntegerField(default=0)
     createdAt = models.DateTimeField(auto_now_add=True)
     updatedAt = models.DateTimeField(auto_now_add=True)
 
@@ -33,7 +33,7 @@ class ChitUsers(models.Model):
     user_id = models.ForeignKey(User, on_delete=models.CASCADE)
     total_installments = models.IntegerField()
     paid_installments = models.IntegerField()
-    chit_withdrawsn = models.BooleanField()
+    chit_withdrawn = models.BooleanField()
     createdAt = models.DateTimeField(auto_now_add=True)
     updatedAt = models.DateTimeField(auto_now_add=True)
 

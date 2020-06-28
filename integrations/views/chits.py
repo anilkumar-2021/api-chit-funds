@@ -2,7 +2,7 @@ from django.http import JsonResponse, HttpResponse
 from django.utils.decorators import method_decorator
 from django.views.decorators.csrf import csrf_exempt
 from django.views import View
-from integrations.services.chit import (CreateChitService, GetChits)
+from integrations.services.chit import (CreateChitService, GetChits, UpdateChit, DeleteChit)
 
 import json
 import logging
@@ -28,7 +28,7 @@ class CreateChit(View):
                     "message": "Chit Created Successfully",
                     "chit_details": chit
                 },
-                safe=True,
+                safe=False,
                 status=200
             )
         except Exception as error:
@@ -36,11 +36,12 @@ class CreateChit(View):
             return JsonResponse(
                 {
                     "status": False,
-                    "message": error
+                    "message": "Error while creating the data."
                 },
                 safe=False,
                 status=401
             )
+
 
 @method_decorator(csrf_exempt, name="dispatch")
 class GetChitFunds(View):
@@ -71,9 +72,72 @@ class GetChitFunds(View):
             return JsonResponse(
                 {
                     "status": False,
-                    "message": error
+                    "message": "Error while fetching chits data."
                 },
                 safe=False,
                 status=401
             )
 
+
+@method_decorator(csrf_exempt, name="dispatch")
+class UpdateChitFund(View):
+
+    @staticmethod
+    def post(request):
+        try:
+            if request.body:
+                body = json.loads(request.body)
+            else:
+                body = request.body
+            chit = UpdateChit(body).update_chit()
+            print("Chit Updated Successfully {}".format(chit))
+            return JsonResponse(
+                {
+                    "status": True,
+                    "message": "Chit Updated Successfully"
+                },
+                safe=False,
+                status=200
+            )
+        except Exception as error:
+            logging.error("Error while Updating chit in the database : {}".format(error))
+            return JsonResponse(
+                {
+                    "status": False,
+                    "message": "Error Updating the Chit"
+                },
+                safe=False,
+                status=401
+            )
+
+
+@method_decorator(csrf_exempt, name="dispatch")
+class DeleteChitFund(View):
+
+    @staticmethod
+    def post(request):
+        try:
+            if request.body:
+                body = json.loads(request.body)
+            else:
+                body = request.body
+            chit_id = DeleteChit(body).delete_chit()
+            print("Chit Deleted Successfully {}".format(chit_id))
+            return JsonResponse(
+                {
+                    "status": True,
+                    "message": "Chit Deleted Successfully"
+                },
+                safe=False,
+                status=200
+            )
+        except Exception as error:
+            logging.error("Error while Updating chit in the database : {}".format(error))
+            return JsonResponse(
+                {
+                    "status": False,
+                    "message": "Error Updating the Chit"
+                },
+                safe=False,
+                status=401
+            )
