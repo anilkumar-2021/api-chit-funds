@@ -27,7 +27,11 @@ DEBUG = True
 
 ALLOWED_HOSTS = [
     "api-chit-funds.uc.r.appspot.com",
-    "localhost"
+    "localhost",
+    "127.0.0.1"
+
+
+    
 ]
 
 
@@ -122,12 +126,12 @@ WSGI_APPLICATION = 'chitService.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.postgresql',
+        'ENGINE': 'django.db.backends.mysql',
         'HOST': 'localhost',
-        'USER': 'postgres',
-        'PASSWORD': 'santhosh',
-        'NAME': 'chittest1',
-        'PORT': '5432'
+        'USER': 'root',
+        'PASSWORD': 'root',
+        'NAME': 'chitfunddetails',
+        'PORT': 3306
     }
 }
 
